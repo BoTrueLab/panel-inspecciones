@@ -76,6 +76,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     <a href="#costes">Costes</a>
     <a href="#prompts">Prompts</a>
     <a href="#multicliente">Clientes, zonas y categorías</a>
+    <a href="#reglas">Reglas de proceso</a>
     <a href="#config">Configuración y panel</a>
     <a href="#bot">Configurar la línea (bot)</a>
     <a href="#entrada">Carpeta _Entrada</a>
@@ -265,7 +266,7 @@ node desplegar.js            # los sube a n8n y los deja activos</pre>
         <li><strong>Producción:</strong> ROL PRODUCCIÓN + CONTEXTO + CATEGORÍAS PRODUCCIÓN + REGLAS COMUNES + REGLAS PRODUCCIÓN.</li>
         <li><strong>Seguridad:</strong> ROL SEGURIDAD + CONTEXTO + REGLAS COMUNES + REGLAS SEGURIDAD.</li>
       </ul>
-      <p>Después recibe las fotos (máximo 3) y el texto del trabajador, y devuelve un JSON con campos fijos. En el prompt hay dos marcadores que se rellenan en cada reporte desde la pestaña Catálogo: <code>{CATALOGO}</code> (clientes y zonas, en CONTEXTO) y <code>{CATEGORIAS}</code> (en CATEGORÍAS PRODUCCIÓN). No los borres. Cliente y zona son texto libre; las categorías se limitan a las del Catálogo; tipos de hallazgo, riesgos, prioridad, etc. siguen fijados en <code>esquema.py</code>.</p>
+      <p>Después recibe las fotos (máximo 3) y el texto del trabajador, y devuelve un JSON con campos fijos. En el prompt hay dos marcadores que se rellenan en cada reporte desde las pestañas Clientes, Zonas y Categorías: <code>{CATALOGO}</code> (clientes y zonas, en CONTEXTO) y <code>{CATEGORIAS}</code> (en CATEGORÍAS PRODUCCIÓN). No los borres. Cliente y zona son texto libre; las categorías se limitan a las de la pestaña Categorías; tipos de hallazgo, riesgos, prioridad, etc. siguen fijados en <code>esquema.py</code>.</p>
       <h3>Procedimiento para mejorarlos</h3>
       <ol>
         <li>Edita el texto dentro de los bloques y guarda.</li>
@@ -293,18 +294,40 @@ node desplegar.js            # los sube a n8n y los deja activos</pre>
         <li>En <code>Empresa_Implicada</code> y <code>Responsable</code>, «Bio Oils» pasa a ser «Cliente».</li>
       </ul>
       <h3>Cómo añadir (sin Claude Code ni despliegue)</h3>
+      <p>Desde el 02/12 el catálogo está en tres pestañas (la antigua <code>Catálogo</code> queda oculta y solo se lee si las tres nuevas están vacías):</p>
       <div class="tbl"><table>
-        <thead><tr><th>Qué</th><th>Fila en la pestaña Catálogo</th></tr></thead>
+        <thead><tr><th>Qué</th><th>Dónde</th></tr></thead>
         <tbody>
-          <tr><td>Cliente nuevo</td><td>Tipo <code>Cliente</code> · Cliente vacío · Valor = nombre · Descripción = cómo lo escribe el personal (apodos, abreviaturas, nombre de la planta)</td></tr>
-          <tr><td>Zona</td><td>Tipo <code>Zona</code> · Cliente = a quién pertenece · Valor = nombre de la zona</td></tr>
-          <tr><td>Categoría general</td><td>Tipo <code>Categoría</code> · Cliente vacío · Valor = nombre · Descripción = cuándo se usa</td></tr>
-          <tr><td>Categoría solo de un cliente</td><td>Tipo <code>Categoría</code> · Cliente = ese cliente · Valor · Descripción</td></tr>
+          <tr><td>Cliente nuevo</td><td>Pestaña <code>Clientes</code>: Cliente · Descripción (cómo lo escribe el personal: apodos, abreviaturas, nombre de la planta)</td></tr>
+          <tr><td>Zona</td><td>Pestaña <code>Zonas</code>: Cliente (desplegable) · Zona</td></tr>
+          <tr><td>Categoría general</td><td>Pestaña <code>Categorías</code>: Categoría · Descripción · «Solo para el cliente» vacío</td></tr>
+          <tr><td>Categoría solo de un cliente</td><td>Igual, con «Solo para el cliente» = ese cliente</td></tr>
         </tbody>
       </table></div>
-      <p>El workflow lee el Catálogo en cada ejecución (cada 2 minutos). Si la pestaña no existe o está vacía, usa el catálogo inicial de <code>esquema.py</code> (<code>CATALOGO_INICIAL</code>).</p>
+      <p>El workflow lee estas pestañas en cada ejecución (cada 2 minutos), localizando las columnas por el inicio de la cabecera. Si no existen, usa <code>Catálogo</code> y, si tampoco, el catálogo inicial de <code>esquema.py</code> (<code>CATALOGO_INICIAL</code>).</p>
       <div class="box"><p><strong>Consejos:</strong> la descripción de cada categoría es lo que la IA lee para decidir, así que escríbela con criterios claros y excluyentes. Cuantas más categorías y zonas, más largo el prompt: con Haiku el coste sigue siendo de fracciones de céntimo. Para que el informe mensual de un cliente use sus propios puntos, crea sus categorías con Cliente = ese cliente.</p></div>
       <p>Seguridad no cambia: tipos de hallazgo, riesgos y matriz INSHT son comunes a todos los clientes.</p>
+    </section>
+
+    <section id="reglas">
+      <h2>Reglas de proceso (desde el 02/12)</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Mensajes de una ráfaga</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Con foto o vídeo</td><td>Reporte nuevo. Si responde (cita) a un reporte, es su DESPUÉS y cierra el original solo si el autor está autorizado.</td></tr>
+          <tr><td>Solo texto, respondiendo a un reporte</td><td>Comentario. Si el texto indica cierre («resuelto», «arreglado», «hecho», «limpio», «ya está»… sin negación) y el autor está autorizado, cierra el reporte y el bot lo confirma en el grupo.</td></tr>
+          <tr><td>Solo texto suelto</td><td>Reporte «Sin foto» (sin carpeta en Drive) si la IA devuelve <code>es_reporte = true</code>. «ok», saludos y emojis se descartan antes de llamar a la IA; lo que la IA marca como conversación queda IGNORADO.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Autorizado a cerrar</strong> = mismo teléfono que el reporte original, o casilla <code>Puede_Cerrar</code> marcada en Personal. Si no lo está: el original sigue abierto, el mensaje va a Comentarios con <em>Revisar = Sí</em> y el bot avisa en el grupo quién puede cerrarlo.</li>
+        <li><strong>Cliente fijo</strong>: columna <code>Clientes</code> de Personal. Uno solo → se asigna siempre (la IA no decide). Varios (separados por comas) → la IA elige entre ellos.</li>
+        <li><strong>Ventana de 3 minutos</strong> (<code>VENTANA_MIN</code>): mensajes del mismo autor con menos de 3 min entre sí forman un reporte. Es deliberado; el riesgo es mezclar dos asuntos enviados muy seguidos (pasó con PRO-0007). Las guías lo destacan en rojo.</li>
+        <li><strong>Numeración</strong>: primero los reportes con foto y después los de solo texto, para que un texto descartado por la IA no deje huecos.</li>
+        <li><strong>Recuperar mensajes</strong> descartados o fallidos: en la pestaña Mensajes, poner <code>Estado = REPROCESAR</code>. Se procesan en la siguiente ejecución <em>sin enviar confirmación al grupo</em> (con <code>PENDIENTE</code> sí se confirma).</li>
+        <li>Workflow <strong>Inspecciones · Mejoras diciembre 2026 (ejecutar una vez)</strong> (<code>_fuentes/gen_mejoras_dic.py</code>): copia de seguridad de la hoja, pestañas Inicio/Clientes/Zonas/Categorías, columnas de Personal, formato. Ya ejecutado el 02/12; es repetible sin duplicar.</li>
+        <li>Copia de los workflows anteriores: <code>_copias_seguridad/2026-12-02_antes_mejoras/</code>. Despliegue solo del flujo 2: <code>node desplegar.js 02_procesar_reportes.json</code>.</li>
+      </ul>
     </section>
 
     <section id="config">
@@ -316,7 +339,7 @@ node desplegar.js            # los sube a n8n y los deja activos</pre>
           <tr><td><code>ALERTA_NUMEROS</code></td><td>Sí</td><td>Teléfonos separados por comas. Si tienen 9 cifras, se les añade el 34.</td></tr>
           <tr><td><code>MODELO</code></td><td>No (añadir la fila solo cuando haga falta)</td><td><code>haiku</code> · <code>sonnet</code> · <code>opus</code></td></tr>
           <tr><td><code>ESPERA_MIN</code></td><td>No</td><td>Minutos de silencio antes de procesar (2 por defecto).</td></tr>
-          <tr><td><code>VENTANA_MIN</code></td><td>No</td><td>Minutos entre fotos para que sean el mismo reporte (3).</td></tr>
+          <tr><td><code>VENTANA_MIN</code></td><td>No</td><td>Minutos entre mensajes del mismo autor para que sean el mismo reporte (3). Deliberado: no subirlo sin avisar al personal.</td></tr>
           <tr><td><code>MAX_FOTOS_IA</code></td><td>No</td><td>Fotos que ve la IA por reporte (3). Más fotos = más coste.</td></tr>
         </tbody>
       </table></div>
@@ -360,7 +383,7 @@ node desplegar.js            # los sube a n8n y los deja activos</pre>
         <li><code>Reportado_Por</code> = su nombre de perfil de WhatsApp.</li>
         <li><code>Telefono</code> = su número. Si WhatsApp oculta el número en el grupo (modo «LID»), Evolution 2.3.7 suele dar el número real igualmente, pero si no lo da se guarda el identificador interno (15 cifras, no es un teléfono).</li>
       </ul>
-      <p>Cuando se da de alta en Personal, sus reportes nuevos salen con el nombre de la hoja. Los anteriores no cambian.</p>
+      <p>Cuando se da de alta en Personal, sus reportes nuevos salen con el nombre de la hoja (y con su cliente fijo, si tiene). Los anteriores no cambian.</p>
       <p>No hay lista blanca: cualquier miembro del grupo puede reportar. El control de quién reporta se hace con quién está en el grupo.</p>
     </section>
 
