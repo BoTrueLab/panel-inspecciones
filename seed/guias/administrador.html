@@ -88,6 +88,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     <a href="#catalogo">Clientes, zonas y categorías</a>
     <a href="#tareas">Tareas habituales</a>
     <a href="#nuevos">Personas no registradas</a>
+    <a href="#movil">El teléfono de la línea</a>
     <a href="#privacidad">Seguridad y privacidad</a>
     <a href="#no-tocar">Qué no tocar</a>
   </nav>
@@ -147,7 +148,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
         <thead><tr><th>Bloque</th><th>Columnas principales</th><th>Para qué</th></tr></thead>
         <tbody>
           <tr><td><span class="chip id">Identificación</span></td><td>ID_Reporte, Fecha, Hora, Semana, Mes, Reportado_Por, Telefono, Cliente</td><td>Quién, cuándo y en qué cliente o instalación. PRO-xxxx = Producción, SEG-xxxx = Seguridad.</td></tr>
-          <tr><td><span class="chip cl">Clasificación</span></td><td>Categoria_Informe (Producción), Zona, Tarea, Tipo_Hallazgo (Seguridad)</td><td>Las categorías y zonas salen de la pestaña Catálogo. Una zona que no esté en el catálogo se escribe tal como la indica el reporte.</td></tr>
+          <tr><td><span class="chip cl">Clasificación</span></td><td>Categoria_Informe (Producción), Zona, Tarea, Tipo_Hallazgo (Seguridad)</td><td>Las categorías y zonas salen de las pestañas Categorías y Zonas. Una zona que no esté en el catálogo se escribe tal como la indica el reporte.</td></tr>
           <tr><td><span class="chip ri">Riesgo</span></td><td>Riesgo, EPI_Implicado, Probabilidad, Consecuencias, Nivel_Riesgo, Trabajo_Paralizado, Empresa_Implicada</td><td>Solo Seguridad. Ver <a href="#riesgo">Nivel de riesgo</a>.</td></tr>
           <tr><td><span class="chip co">Contenido</span></td><td>Texto_Original, Resumen, Deficiencia, Prioridad, Desviacion_Planificacion</td><td>Texto_Original es lo que escribió el trabajador, sin cambios.</td></tr>
           <tr><td><span class="chip fo">Fotografías</span></td><td>Fase_Fotos, ID_Vinculado, Num_Fotos, Carpeta_Drive, Enlaces_Fotos</td><td>ID_Vinculado une el después con su antes.</td></tr>
@@ -157,6 +158,8 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
         </tbody>
       </table></div>
       <div class="note"><strong>Cómo se rellena:</strong> una IA lee el texto y las fotos de cada reporte y propone la clasificación. Cuando el texto es ambiguo, la foto no corresponde con lo descrito o falta información, baja la confianza y marca <strong>Revisar = Sí</strong> con el motivo en Nota_Revision. La clasificación es una propuesta: el criterio final es siempre del responsable.</div>
+      <div class="note red"><strong>⚠️ Regla de los 3 minutos (importante):</strong> todo lo que una misma persona envía con menos de 3 minutos entre un mensaje y otro se junta en un solo reporte. Si alguien manda dos asuntos distintos muy seguidos, quedan mezclados en la misma fila: sepáralos a mano (corrige la fila y copia el segundo asunto en una fila nueva o en Comentarios) y recuérdale que espere la confirmación ✅ antes de enviar el siguiente asunto.</div>
+      <div class="note"><strong>Reportes sin foto:</strong> si alguien escribe una incidencia o un trabajo solo con texto (porque no se puede fotografiar), también se registra, con <code>Fase_Fotos</code> = «Sin foto» y sin carpeta en Drive. Los mensajes de conversación («ok», «gracias», saludos, preguntas sueltas) no se registran.</div>
     </section>
 
     <section id="riesgo">
@@ -184,31 +187,31 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     </section>
 
     <section id="catalogo">
-      <h2>Clientes, zonas y categorías (pestaña Catálogo)</h2>
-      <p>Los grupos sirven para cualquier cliente e instalación. La pestaña <strong>Catálogo</strong> le dice al sistema qué clientes, zonas y categorías existen, para que los reconozca y los escriba siempre igual. Cada fila es un elemento:</p>
+      <h2>Clientes, zonas y categorías</h2>
+      <p>Los grupos sirven para cualquier cliente e instalación. Tres pestañas le dicen al sistema qué existe, para que lo reconozca y lo escriba siempre igual:</p>
       <div class="tbl"><table>
-        <thead><tr><th>Tipo</th><th>Cliente</th><th>Valor</th><th>Descripción</th></tr></thead>
+        <thead><tr><th>Pestaña</th><th>Columnas</th><th>Ejemplo</th></tr></thead>
         <tbody>
-          <tr><td>Cliente</td><td><em>(vacío)</em></td><td>Bio Oils</td><td>Planta de Bio Oils (Huelva). También «Vioil».</td></tr>
-          <tr><td>Zona</td><td>Bio Oils</td><td>Refino 1</td><td><em>(opcional)</em></td></tr>
-          <tr><td>Categoría</td><td><em>(vacío = general)</em></td><td>6. Falta de útiles y herramientas</td><td>Falta, avería o insuficiencia de medios…</td></tr>
-          <tr><td>Categoría</td><td>Impala</td><td>Calidad de limpieza</td><td>Solo para reportes de Impala.</td></tr>
+          <tr><td><strong>Clientes</strong></td><td>Cliente · Descripción</td><td>Bio Oils · Planta de Bio Oils (Huelva). También «Vioil».</td></tr>
+          <tr><td><strong>Zonas</strong></td><td>Cliente (desplegable) · Zona</td><td>Bio Oils · Refino 1</td></tr>
+          <tr><td><strong>Categorías</strong></td><td>Categoría · Descripción · Solo para el cliente</td><td>6. Falta de útiles y herramientas · Falta, avería o insuficiencia de medios… · <em>(vacío = todos)</em></td></tr>
         </tbody>
       </table></div>
       <details class="task" open style="margin-top:12px"><summary>Añadir un cliente nuevo</summary><ol>
-        <li>Nueva fila: Tipo <strong>Cliente</strong>, Cliente vacío, Valor = nombre del cliente.</li>
+        <li>En <strong>Clientes</strong>, una fila nueva con el nombre del cliente.</li>
         <li>En Descripción, cómo lo suele escribir el personal (abreviaturas, apodos, nombre de la planta). Ayuda a reconocerlo.</li>
+        <li>Después añade sus zonas en <strong>Zonas</strong>.</li>
       </ol></details>
       <details class="task"><summary>Añadir una zona</summary><ol>
-        <li>Nueva fila: Tipo <strong>Zona</strong>, Cliente = el cliente al que pertenece, Valor = nombre de la zona.</li>
-        <li>No es obligatorio: si una zona no está en el catálogo, el sistema la escribe tal como la indica el reporte. Añadirla sirve para que salga siempre con el mismo nombre.</li>
+        <li>En <strong>Zonas</strong>, una fila nueva: elige el cliente en el desplegable y escribe el nombre de la zona.</li>
+        <li>No es obligatorio: si una zona no está, el sistema la escribe tal como la indica el reporte. Añadirla sirve para que salga siempre con el mismo nombre.</li>
       </ol></details>
-      <details class="task"><summary>Añadir una categoría de producción</summary><ol>
-        <li>Nueva fila: Tipo <strong>Categoría</strong>, Valor = nombre de la categoría y, en Descripción, cuándo se usa (muy importante: es lo que lee el sistema para decidir).</li>
-        <li>Con Cliente vacío, es una categoría <strong>general</strong> para todos los clientes. Con un cliente, solo se usa para ese cliente: si un cliente tiene categorías propias, sus reportes se clasifican con ellas.</li>
+      <details class="task"><summary>Añadir un tipo de inspección (categoría de producción)</summary><ol>
+        <li>En <strong>Categorías</strong>, una fila nueva con el nombre y, en Descripción, cuándo se usa (muy importante: es lo que lee el sistema para decidir).</li>
+        <li>Con «Solo para el cliente» vacío, es una categoría <strong>general</strong>. Con un cliente, solo se usa para ese cliente: si un cliente tiene categorías propias, sus reportes se clasifican con ellas.</li>
         <li>Para cambiar el nombre o la descripción de una categoría, edita su fila. Los reportes anteriores conservan la categoría con la que se guardaron.</li>
       </ol></details>
-      <div class="note">Los cambios en el Catálogo se aplican solos en unos 2 minutos. No borres la fila de cabecera ni cambies los nombres de las columnas (Tipo, Cliente, Valor, Descripción).</div>
+      <div class="note">Los cambios se aplican solos en unos 2 minutos. No borres la fila de cabecera ni cambies los nombres de las columnas. La pestaña <strong>Inicio</strong> de la hoja resume todo esto paso a paso.</div>
     </section>
 
     <section id="tareas">
@@ -220,7 +223,8 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
         <li>Cuando la fila esté bien, cambia <code>Revisar</code> a <strong>No</strong>.</li>
       </ol></details>
       <details class="task"><summary>Cerrar un reporte o cambiar su estado</summary><ol>
-        <li>Lo normal es que se cierre solo: cuando alguien responde a la confirmación con la foto del después, el reporte original pasa a <strong>Cerrado</strong>.</li>
+        <li>Por WhatsApp: se responde (mantener pulsado → Responder) al mensaje de confirmación del bot con la <strong>foto del después</strong> o con un texto como <strong>«resuelto»</strong>. El reporte pasa a <strong>Cerrado</strong>.</li>
+        <li><strong>Quién puede cerrarlo:</strong> la persona que lo reportó, o quien tenga marcada la casilla <code>Puede_Cerrar</code> en Personal. Si responde otra persona, el reporte <strong>no se cierra</strong>: su mensaje queda en Comentarios, se marca Revisar = Sí y el bot avisa en el grupo.</li>
         <li>Para cerrarlo a mano, cambia <code>Estado</code> a <strong>Cerrado</strong> y escribe la fecha en <code>Fecha_Cierre</code> (formato 2026-12-03).</li>
         <li><strong>Pendiente</strong> se usa para deficiencias que se arrastran de meses anteriores, al preparar el informe mensual.</li>
       </ol></details>
@@ -230,9 +234,11 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
         <li>No hace falta nada más: el cambio se aplica en unos 2 minutos.</li>
         <li>Cada número tiene que poder recibir mensajes de la línea del sistema. Si alguien no recibe los avisos, que guarde ese número en sus contactos y escriba un primer mensaje.</li>
       </ol></details>
-      <details class="task"><summary>Dar de alta a una persona para que salga con su nombre</summary><ol>
+      <details class="task"><summary>Dar de alta a una persona</summary><ol>
         <li>Añádela al grupo de WhatsApp que corresponda (Producción, Seguridad o los dos).</li>
         <li>En la pestaña <strong>Personal</strong>, añade una fila: <code>Telefono</code> con prefijo y sin «+» (34600111222), <code>Nombre</code> y <code>Puesto</code>.</li>
+        <li><code>Clientes</code>: si trabaja siempre en el mismo centro, elígelo en el desplegable. Sus reportes se asignarán a ese cliente sin que tenga que decirlo. Si trabaja en varios, escríbelos separados por comas (el sistema elegirá entre ellos según el mensaje); si va cambiando, déjalo vacío.</li>
+        <li><code>Puede_Cerrar</code>: márcalo solo para encargados o responsables que deban poder cerrar reportes de otras personas.</li>
         <li>Desde ese momento sus reportes nuevos salen con ese nombre en <code>Reportado_Por</code>.</li>
       </ol></details>
       <details class="task"><summary>Ver los reportes abiertos, por zona o por fechas</summary><ol>
@@ -259,6 +265,19 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       <p style="margin-top:10px">Por eso conviene pedir a cada persona que tenga su <strong>nombre real</strong> en el perfil de WhatsApp, y dar de alta en Personal a quien aparezca con un nombre poco claro.</p>
     </section>
 
+    <section id="movil">
+      <h2>El teléfono de la línea del sistema</h2>
+      <div class="note red"><strong>⚠️ Importante:</strong> no hace falta tener el teléfono de la línea encendido siempre, pero hay que <strong>encenderlo y abrir WhatsApp al menos una vez por semana</strong>, y <strong>mantener la SIM activa</strong>. Si un día el sistema deja de responder en los grupos, avisa al soporte técnico: se vuelve a vincular escaneando un código QR.</div>
+      <p>El sistema funciona conectado a WhatsApp como un «dispositivo vinculado» (igual que WhatsApp Web). Por eso sigue registrando reportes aunque el teléfono esté apagado o sin cobertura. Pero WhatsApp desconecta los dispositivos vinculados si el teléfono pasa unos <strong>14 días sin conectarse</strong>: de ahí la revisión semanal.</p>
+      <h3 style="margin-top:18px">Es una línea exclusiva del sistema de inspecciones</h3>
+      <ul>
+        <li><strong>No recibe llamadas:</strong> las rechaza automáticamente.</li>
+        <li><strong>No sirve para reportar:</strong> lo que se envía a los grupos desde ese mismo teléfono no se registra (el sistema ignora sus propios mensajes).</li>
+        <li><strong>No usarla para conversaciones personales ni mensajes masivos:</strong> aumenta el riesgo de que WhatsApp bloquee la línea, y entonces se pararía todo el registro.</li>
+        <li>No cambiar la SIM ni reinstalar WhatsApp en ese teléfono sin avisar antes al soporte técnico.</li>
+      </ul>
+    </section>
+
     <section id="privacidad">
       <h2>Seguridad y privacidad de los datos</h2>
       <p>Resumen de cómo se tratan las fotos y los datos con la configuración actual.</p>
@@ -277,9 +296,9 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       <h2>Qué no tocar</h2>
       <div class="tbl"><table>
         <tbody>
-          <tr><td><strong>Nombres de las pestañas</strong> y la <strong>fila 1</strong> (cabeceras) de Producción, Seguridad, Mensajes, Personal, Configuración y Catálogo</td><td>El sistema escribe por nombre: si cambian, deja de guardar.</td></tr>
+          <tr><td><strong>Nombres de las pestañas</strong> y la <strong>fila 1</strong> (cabeceras) de Producción, Seguridad, Mensajes, Personal, Configuración, Clientes, Zonas y Categorías</td><td>El sistema escribe por nombre: si cambian, deja de guardar.</td></tr>
           <tr><td>Pestaña <strong>Mensajes</strong></td><td>Registro técnico del sistema. No editar ni borrar filas.</td></tr>
-          <tr><td>Columnas del bloque <strong>Control</strong></td><td>Sirven para vincular respuestas y fotos del después.</td></tr>
+          <tr><td>Columnas del bloque <strong>Control</strong> y columnas plegadas (con «+» encima)</td><td>Sirven para vincular respuestas y fotos del después.</td></tr>
           <tr><td>Carpeta <strong>_Entrada</strong></td><td>No mover ni borrar lo que haya dentro: el sistema lo está procesando.</td></tr>
           <tr><td>Nombres de los grupos de WhatsApp o salida de la línea del sistema de un grupo</td><td>Consultar antes con el soporte técnico.</td></tr>
         </tbody>

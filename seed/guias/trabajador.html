@@ -108,7 +108,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       <section>
         <h2>Enviar un reporte</h2>
         <ol class="steps">
-          <li><div><h3>Haz la foto y envíala al grupo que toque</h3><p>Si necesitas varias fotos del mismo asunto, mándalas seguidas. Todas las que envíes con menos de 3 minutos entre una y otra forman un solo reporte.</p></div></li>
+          <li><div><h3>Haz la foto y envíala al grupo que toque</h3><p>Si necesitas varias fotos del mismo asunto, mándalas seguidas. Todas las que envíes con <strong>menos de 3 minutos</strong> entre una y otra forman un solo reporte (ver el aviso rojo de abajo).</p></div></li>
           <li><div><h3>Escribe en qué cliente, dónde, qué ves y si es el antes o el después</h3><p>En el pie de la foto o en un mensaje justo después. Basta un texto por reporte. Empieza por el cliente o la instalación: así el reporte queda en su sitio.</p>
             <div class="example">«Bio Oils, cargaderos, derrame de aceite en el pasillo, sin señalizar»</div>
             <div class="example">«Impala, taller, hidrolimpiadora averiada, esto es el antes»</div></div></li>
@@ -116,18 +116,34 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
         </ol>
       </section>
 
+      <section class="callout warn" style="border-width:2px">
+        <h3 style="color:var(--red)">⚠️ MUY IMPORTANTE: la regla de los 3 minutos</h3>
+        <p style="margin:8px 0 0">Todo lo que envías con <strong>menos de 3 minutos</strong> entre un mensaje y otro (fotos y textos) se junta en <strong>UN SOLO reporte</strong>.</p>
+        <ul style="margin:8px 0 0 18px">
+          <li><strong>Mismo asunto:</strong> manda todas sus fotos y su texto seguidos.</li>
+          <li><strong>Otro asunto distinto:</strong> espera a que llegue la confirmación del primero (✅ con su número) antes de enviar el siguiente. Si no esperas, los dos asuntos acaban mezclados en el mismo reporte.</li>
+        </ul>
+      </section>
+
       <section>
         <h2>Cuando esté resuelto: el después</h2>
         <ol class="steps">
           <li><div><h3>Busca la confirmación del reporte original</h3><p>Es el mensaje del sistema que empieza por ✅ y el número del reporte.</p></div></li>
           <li><div><h3>Mantén pulsado ese mensaje y elige «Responder»</h3><p>Es importante responder a ese mensaje: así el sistema sabe a qué reporte corresponde.</p></div></li>
-          <li><div><h3>Envía la foto del después con una frase</h3><p>Por ejemplo «ya reparada» o «zona limpia». Se crea un reporte nuevo vinculado al original, y el original pasa a <strong>Cerrado</strong>.</p></div></li>
+          <li><div><h3>Envía la foto del después, o escribe «resuelto»</h3><p>Por ejemplo, una foto con «ya reparada» o «zona limpia». Si no se puede fotografiar, basta con responder con un texto como «resuelto». El reporte original pasa a <strong>Cerrado</strong>.</p></div></li>
         </ol>
+        <p><strong>Solo puede cerrar un reporte quien lo envió</strong> (o un encargado autorizado). Si respondes al reporte de otra persona, no se cierra: tu mensaje se guarda como comentario y el sistema avisa en el grupo.</p>
       </section>
 
       <section>
         <h2>Corregir o añadir algo</h2>
-        <p>Responde a la confirmación del reporte <strong>solo con texto</strong>. Se guarda como comentario en ese reporte y el responsable lo revisa. Un texto sin foto no cierra el reporte: para cerrarlo hace falta la foto del después.</p>
+        <p>Responde a la confirmación del reporte <strong>solo con texto</strong>. Se guarda como comentario en ese reporte y el responsable lo revisa. Solo se cierra si el texto dice que está resuelto («resuelto», «arreglado», «ya está limpio»…).</p>
+      </section>
+
+      <section>
+        <h2>Si no puedes hacer foto</h2>
+        <p>Escribe la incidencia en el grupo solo con texto: también se registra (aparece como «Sin foto»). Explica igual el cliente, la zona y lo que pasa.</p>
+        <div class="example">«Refino 1, polipasto de la sala de cuba atascado, avisado mantenimiento»</div>
       </section>
 
       <section class="callout warn">
@@ -151,7 +167,8 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
         <details><summary>¿Y si me equivoco de grupo?</summary><p>No pasa nada. El reporte se guarda igual y el sistema lo marca para que el responsable lo revise y lo cambie de sitio si hace falta.</p></details>
         <details><summary>He mandado varias fotos, ¿se crean varios reportes?</summary><p>No, si las mandas seguidas (menos de 3 minutos entre una y otra). Todas forman un solo reporte con un solo texto.</p></details>
         <details><summary>No me ha contestado el sistema</summary><p>Espera 5 minutos. Si sigue sin contestar, avisa al responsable: el reporte no se pierde, queda guardado y se procesa en cuanto se resuelva.</p></details>
-        <details><summary>¿Responde a los saludos o a los mensajes sueltos?</summary><p>No. Los mensajes sin foto que no responden a un reporte (saludos, «ok», «gracias») no hacen nada.</p></details>
+        <details><summary>¿Responde a los saludos o a los mensajes sueltos?</summary><p>No. Los saludos, «ok», «gracias» o preguntas sueltas no hacen nada. Un texto que describe una incidencia o un trabajo sí se registra, aunque no lleve foto.</p></details>
+        <details><summary>Tengo dos asuntos distintos seguidos</summary><p>Envía el primero (fotos y texto) y espera la confirmación antes de mandar el segundo. Lo que se envía con menos de 3 minutos de diferencia se junta en un solo reporte.</p></details>
         <details><summary>¿Quién ve mis reportes?</summary><p>Las personas del grupo y los responsables de Ferronol que gestionan el registro. Las fotos y los datos se guardan en el espacio de Google de Ferronol, con acceso restringido.</p></details>
       </section>
     </div>
@@ -177,7 +194,7 @@ const S = {
   reportar: { title:'Inspecciones Seguridad', av:'SEG', steps:[
     {t:'out', photo:'Pasillo de cargaderos', text:'Bio Oils, cargaderos, derrame de aceite en el pasillo, sin señalizar', hint:'Foto y texto en el mismo mensaje: cliente, zona y qué pasa.'},
     {t:'sys', text:'2 a 5 minutos después', hint:'El sistema espera por si mandas más fotos.'},
-    {t:'in', who:'Sistema de inspecciones', text:'✅ *SEG-0004* registrado\n📍 Bio Oils · Cargaderos · Condición insegura · Caída al mismo nivel\n🚦 Riesgo: *Importante* (Alta × Dañino) → aviso enviado a prevención\n🛠️ Medida inmediata: señalizar y recoger con absorbente\n📷 1 archivo(s) · Antes · Estado: Abierto\n↩️ Responde a este mensaje con la foto del DESPUÉS cuando esté resuelto.', hint:'Confirmación con el número del reporte. Si el riesgo es alto, prevención recibe un aviso.'}]},
+    {t:'in', who:'Sistema de inspecciones', text:'✅ *SEG-0004* registrado\n📍 Bio Oils · Cargaderos · Condición insegura · Caída al mismo nivel\n🚦 Riesgo: *Importante* (Alta × Dañino) → aviso enviado a prevención\n🛠️ Medida inmediata: señalizar y recoger con absorbente\n📷 1 archivo(s) · Antes · Estado: Abierto\n↩️ Cuando esté resuelto, responde a este mensaje con la foto del DESPUÉS o con «resuelto».', hint:'Confirmación con el número del reporte. Si el riesgo es alto, prevención recibe un aviso.'}]},
   despues: { title:'Inspecciones Producción', av:'PRO', steps:[
     {t:'in', who:'Sistema de inspecciones', text:'✅ *PRO-0012* registrado\n📍 Impala · Taller · 6. Falta de útiles y herramientas\n📝 Hidrolimpiadora averiada.\n📷 1 archivo(s) · Antes · Estado: Abierto', hint:'Esta es la confirmación del reporte original.'},
     {t:'sys', text:'Mantienes pulsado el mensaje → Responder', hint:'Responder a la confirmación vincula los dos reportes.'},
