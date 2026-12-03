@@ -1,3 +1,11 @@
 data/
 .env
 *.log
+
+# Automatización: nunca subir claves ni archivos generados
+.secrets.env
+**/.secrets.env
+automatizacion/_fuentes/_check/
+**/__pycache__/
+automatizacion/n8n/
+automatizacion/*.xlsx
