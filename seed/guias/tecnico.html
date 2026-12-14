@@ -316,6 +316,7 @@ node desplegar.js            # los sube a n8n y los deja activos</pre>
         <tbody>
           <tr><td>Con foto o vídeo</td><td>Reporte nuevo. Si responde (cita) a un reporte, es su DESPUÉS y cierra el original solo si el autor está autorizado.</td></tr>
           <tr><td>Solo texto, respondiendo a un reporte</td><td>Comentario. Si el texto indica cierre («resuelto», «arreglado», «hecho», «limpio», «ya está»… sin negación) y el autor está autorizado, cierra el reporte y el bot lo confirma en el grupo.</td></tr>
+          <tr><td>Empieza por <code>#interno</code> y el autor tiene <code>Puede_Cerrar</code></td><td>Nota interna: se aparta antes de agrupar (no se junta con nada, no llama a la IA, no cierra aunque cite un reporte, sin confirmación). En Mensajes queda <code>Estado = NOTA</code>. De un autor sin <code>Puede_Cerrar</code>, se procesa normal.</td></tr>
           <tr><td>Solo texto suelto</td><td>Reporte «Sin foto» (sin carpeta en Drive) si la IA devuelve <code>es_reporte = true</code>. «ok», saludos y emojis se descartan antes de llamar a la IA; lo que la IA marca como conversación queda IGNORADO.</td></tr>
         </tbody>
       </table></div>
@@ -325,6 +326,7 @@ node desplegar.js            # los sube a n8n y los deja activos</pre>
         <li><strong>Ventana de 3 minutos</strong> (<code>VENTANA_MIN</code>): mensajes del mismo autor con menos de 3 min entre sí forman un reporte. Es deliberado; el riesgo es mezclar dos asuntos enviados muy seguidos (pasó con PRO-0007). Las guías lo destacan en rojo.</li>
         <li><strong>Numeración</strong>: primero los reportes con foto y después los de solo texto, para que un texto descartado por la IA no deje huecos.</li>
         <li><strong>Recuperar mensajes</strong> descartados o fallidos: en la pestaña Mensajes, poner <code>Estado = REPROCESAR</code>. Se procesan en la siguiente ejecución <em>sin enviar confirmación al grupo</em> (con <code>PENDIENTE</code> sí se confirma).</li>
+        <li>Workflow <strong>Inspecciones · 6 Reclasificar reportes fallidos (ejecutar a mano)</strong> (<code>_fuentes/gen_reclasificar.py</code>, se genera a partir del 02): vuelve a pedir la clasificación de las filas con «Clasificación automática fallida» y actualiza solo los campos de clasificación (no crea filas, no mueve fotos, no envía WhatsApp, no toca Estado ni Fase_Fotos). Repetible. Usado el 14/12 tras revocarse la clave de Anthropic (PRO-0017).</li>
         <li>Workflow <strong>Inspecciones · Mejoras diciembre 2026 (ejecutar una vez)</strong> (<code>_fuentes/gen_mejoras_dic.py</code>): copia de seguridad de la hoja, pestañas Inicio/Clientes/Zonas/Categorías, columnas de Personal, formato. Ya ejecutado el 02/12; es repetible sin duplicar.</li>
         <li>Copia de los workflows anteriores: <code>_copias_seguridad/2026-12-02_antes_mejoras/</code>. Despliegue solo del flujo 2: <code>node desplegar.js 02_procesar_reportes.json</code>.</li>
       </ul>
@@ -499,7 +501,7 @@ DATABASE_SAVE_DATA_NEW_MESSAGE=false</pre>
           <tr><td>El bot no contesta y en Mensajes no aparece nada</td><td>Evolution desconectado o webhook mal</td><td>Estado de la instancia en el manager; reconectar con QR; revisar el webhook.</td></tr>
           <tr><td>Aparece en Mensajes pero no hay reporte</td><td>Fallo en el workflow 02</td><td>Ejecuciones de 02 → nodo en rojo. Se reintenta solo a los 15 min.</td></tr>
           <tr><td><code>Unable to sign without access token</code></td><td>Credencial de Google sin conectar o caducada</td><td>Sign in with Google en «Google Drive · Ferronol» o «Google Sheets · Ferronol». Ojo: no en las personales.</td></tr>
-          <tr><td>Reportes con «Clasificación automática fallida»</td><td>Sin saldo en Anthropic, clave revocada o caída</td><td>Recargar saldo o cambiar la clave en la credencial. Los reportes ya están guardados: corregir a mano.</td></tr>
+          <tr><td>Reportes con «Clasificación automática fallida»</td><td>Sin saldo en Anthropic, clave revocada o caída</td><td>Recargar saldo o poner una clave nueva en la credencial «Anthropic (Claude) · Inspecciones». Los reportes ya están guardados: lanzar el workflow 6 (Reclasificar reportes fallidos) para completarlos.</td></tr>
           <tr><td>No llegan los avisos de seguridad</td><td>Número mal escrito en Configuración</td><td>Prefijo de país, sin «+». Que el destinatario escriba antes a la línea.</td></tr>
           <tr><td>El panel muestra ceros</td><td>Filas antiguas guardadas como fecha</td><td>Las filas nuevas son texto. Borra las de prueba o escribe la fecha como texto.</td></tr>
         </tbody>
